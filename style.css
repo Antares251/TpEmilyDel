@@ -1,0 +1,160 @@
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+/* Buscador */
+#buscador {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Asegura que el padding no afecte el ancho */
+}
+
+/* Contenedor de la tabla */
+#tabla-periodica {
+    display: grid;
+    /* 18 columnas para la tabla periódica */
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    gap: 4px;
+}
+
+/* Estilo base de cada elemento */
+.elemento {
+    border: 1px solid #999;
+    padding: 5px;
+    text-align: center;
+    cursor: pointer;
+    background-color: #fff;
+    transition: transform 0.2s, opacity 0.3s;
+    min-height: 80px; /* Altura mínima para celdas */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 0.8em; /* Tamaño de fuente base */
+}
+
+.elemento:hover {
+    transform: scale(1.1);
+    border-color: #000;
+    z-index: 10;
+    position: relative;
+}
+
+/* Estilos internos del elemento */
+.elemento .numero {
+    font-size: 0.8em;
+    color: #666;
+    align-self: flex-start;
+}
+
+.elemento .simbolo {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin: 4px 0;
+}
+
+.elemento .nombre {
+    font-size: 0.8em;
+    word-break: break-word;
+}
+
+/* Tooltip (información al pasar el mouse) */
+.tooltip {
+    display: none; /* Oculto por defecto */
+    position: absolute; /* Se posicionará con JS */
+    background-color: #222;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 20;
+    pointer-events: none; /* Evita que el tooltip interfiera con el mouse */
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+/* --- Colores por Categoría --- */
+/* (Puedes agregar más) */
+.gas-noble { background-color: #d1c4e9; }
+.alcalino { background-color: #ffccbc; }
+.alcalinoterreo { background-color: #ffe0b2; }
+.metaloide { background-color: #c8e6c9; }
+.no-metal { background-color: #b2ebf2; }
+.halogeno { background-color: #fff9c4; }
+.metal-transicion { background-color: #f8bbd0; }
+.lantanido { background-color: #dcedc8; }
+.actinido { background-color: #d7ccc8; }
+.metal-post-transicional { background-color: #cfd8dc; }
+
+/* --- Responsividad --- */
+@media (max-width: 900px) {
+    #tabla-periodica {
+        gap: 2px;
+    }
+    .elemento {
+        padding: 2px;
+        min-height: 60px;
+        font-size: 0.7em;
+    }
+    .elemento .simbolo {
+        font-size: 1.1em;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 5px;
+    }
+    .elemento {
+        min-height: 45px;
+        font-size: 0.6em;
+        /* Oculta el nombre en pantallas muy pequeñas */
+        .nombre { display: none; }
+    }
+    .elemento .simbolo {
+        font-size: 1em;
+    }
+}
+/* --- Estilos para los bloques placeholder --- */
+.elemento.placeholder {
+    background-color: #f0f0f0;
+    border: 1px dashed #aaa;
+    align-items: center;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #777;
+    cursor: default;
+}
+
+.elemento.placeholder:hover {
+    transform: none;
+    border-color: #aaa;
+    z-index: 1;
+}
+
+.placeholder .rango {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+/* --- Estilo para datos desconocidos en el tooltip --- */
+.tooltip .dato-desconocido {
+    color: #999;
+    font-style: italic;
+}
